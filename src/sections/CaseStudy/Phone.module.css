@@ -1,0 +1,21 @@
+.phone {
+    width: 320px;
+    height: 652px;
+    position: relative;
+    aspect-ratio: 375/765;
+}
+
+.phone[data-is-mobile='true'] {
+    display: none;
+}
+
+@media (max-width: 1250px) {
+    .phone[data-is-mobile='false'] {
+        display: none;
+    }
+
+    .phone[data-is-mobile='true'] {
+        align-self: center;
+        display: block;
+    }
+}

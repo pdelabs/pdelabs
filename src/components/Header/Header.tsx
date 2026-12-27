@@ -11,19 +11,22 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog"
-import useOpenCalendly from "@/hooks/useOpenCalendly";
 import { useI18n } from "@/i18n/I18nProvider";
+import { SECURITY_PATHS } from "@/i18n/routes";
 import LanguageSelector from "@/components/LanguageSelector/LanguageSelector";
 
-interface HeaderProps { }
+interface HeaderProps {
+    /** White logo and links, for pages that open on a night sky. */
+    onDark?: boolean;
+}
 
 
-const Header: FC<HeaderProps> = () => {
+const Header: FC<HeaderProps> = ({ onDark = false }) => {
     const [headerBg, setHeaderBg] = useState(false);
+    const [hidden, setHidden] = useState(false);
     const [isActive, setIsActive] = useState(false);
     const lastScrollPosition = useRef(0);
-    const openCalendly = useOpenCalendly();
-    const { t } = useI18n();
+    const { t, locale } = useI18n();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -32,15 +35,11 @@ const Header: FC<HeaderProps> = () => {
             // differently — and a page with no hero at all still has to scroll.
             const heroSection = document.querySelector('#home, [id$="-hero"]');
             const heroHeight = heroSection?.getBoundingClientRect().height ?? window.innerHeight;
-            if (heroHeight <= window.scrollY) {
-                if (isScrollingUp) {
-                    setHeaderBg(true);
-                } else {
-                    setHeaderBg(false);
-                }
-            } else {
-                setHeaderBg(false);
-            }
+            // Past the hero there is no sky behind the nav: hide it on the way
+            // down, bring it back on white on the way up.
+            const isPastHero = window.scrollY > heroHeight * 0.6;
+            setHeaderBg(isPastHero && isScrollingUp);
+            setHidden(isPastHero && !isScrollingUp);
 
             lastScrollPosition.current = window.scrollY;
         };
@@ -57,33 +56,28 @@ const Header: FC<HeaderProps> = () => {
 
     const navbarItems = (
         <>
-            {/* Root-relative so the nav still works from /ai and other pages. */}
-            <HeaderLink onClick={handleCloseMenu} href="/#services" link={t("nav.services")} />
-            {/* Lands past the hero, on the capability grid. */}
-            <HeaderLink onClick={handleCloseMenu} href="/ai#what-we-build" link={t("nav.ai")} />
-            <HeaderLink onClick={handleCloseMenu} href="/#portfolio" link={t("nav.portfolio")} />
+            {/* Root-relative so the nav still works from every page. */}
+            <HeaderLink onClick={handleCloseMenu} href="/ai" link={t("nav.ai")} />
+            <HeaderLink onClick={handleCloseMenu} href={SECURITY_PATHS[locale]} link={t("nav.security")} />
+            <HeaderLink onClick={handleCloseMenu} href="/#work" link={t("nav.work")} />
             <HeaderLink onClick={handleCloseMenu} href="/blog" link={t("nav.blog")} />
             <HeaderLink onClick={handleCloseMenu} href="/#contact" link={t("nav.contact")} />
         </>
     );
 
-    const headerStyles = headerBg ? styles.headerWhite : null;
-
-    const handlePressLogo = () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
     return (
-        <header className={c(styles.header, headerStyles)}>
-            <div className="flex flex-row justify-between items-center">
-                <img className={styles.logo} onClick={handlePressLogo} src="/assets/logo-full.svg" width={150} alt="pdelabs logo" />
-            </div>
+        <header className={c(styles.header, headerBg && styles.headerWhite, hidden && styles.headerHidden, onDark && !headerBg && styles.onDark)}>
+            <Link href="/" className="flex items-center">
+                <img className={styles.logo} src="/assets/logo-full.svg" width={150} alt="Punta del Este Labs" />
+            </Link>
             <nav className={c(styles.navbar)}>
                 {navbarItems}
                 <LanguageSelector className={styles.langSelector} />
             </nav>
 
-            <MenuIcon className={styles.burger} onClick={() => setIsActive(s => !s)} />
+            <button type="button" className={styles.burger} aria-label="Menu" onClick={() => setIsActive(true)}>
+                <MenuIcon />
+            </button>
             <Dialog open={isActive} onOpenChange={setIsActive}>
                 <DialogContent className="max-w-screen h-screen" style={{ height: "100%", width: "100%" }}>
                     <DialogHeader>

@@ -1,4 +1,4 @@
-import { FC, PropsWithChildren } from "react";
+import Water from "@/components/Water/Water";
 import Header from "@/components/Header/Header";
 import SunsetContainer from "@/components/SunsetContainer/SunsetLinearGradient";
 import Waves from "@/components/SunsetContainer/Waves/Waves";
@@ -24,7 +24,7 @@ const InspirationPage = () => {
         </SunsetContainer>
       </section>
 
-      <WaterSection>
+      <Water>
         <article className={styles.article}>
           <SmallBody className={styles.byline}>By Punta del Este Labs&nbsp;·&nbsp;4 min read</SmallBody>
 
@@ -83,7 +83,7 @@ const InspirationPage = () => {
           </div>
         </article>
         <Waves />
-      </WaterSection>
+      </Water>
 
       <script
         type="application/ld+json"
@@ -104,7 +104,3 @@ const InspirationPage = () => {
 };
 
 export default InspirationPage;
-
-const WaterSection: FC<PropsWithChildren> = ({ children }) => (
-  <div className="flex flex-col items-center relative bg-[#547B96] pb-24">{children}</div>
-);

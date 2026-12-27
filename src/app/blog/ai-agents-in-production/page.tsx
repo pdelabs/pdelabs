@@ -1,5 +1,5 @@
+import Water from "@/components/Water/Water";
 import type { Metadata } from "next";
-import { FC, PropsWithChildren } from "react";
 import Header from "@/components/Header/Header";
 import SunsetContainer from "@/components/SunsetContainer/SunsetLinearGradient";
 import ScheduleCallButton from "@/components/ScheduleCallButton/ScheduleCallButton";
@@ -60,7 +60,7 @@ const AiAgentsPost = () => {
                 </SunsetContainer>
             </section>
 
-            <WaterSection>
+            <Water>
                 <article className={styles.article}>
                     <SmallBody className={styles.byline}>
                         By Punta del Este Labs&nbsp;·&nbsp;{post.readingTime}
@@ -196,7 +196,7 @@ const AiAgentsPost = () => {
                         <ScheduleCallButton />
                     </div>
                 </article>
-            </WaterSection>
+            </Water>
 
             <script
                 type="application/ld+json"
@@ -216,7 +216,3 @@ const AiAgentsPost = () => {
 };
 
 export default AiAgentsPost;
-
-const WaterSection: FC<PropsWithChildren> = ({ children }) => (
-    <div className="flex flex-col items-center relative bg-[#547B96] pb-24">{children}</div>
-);

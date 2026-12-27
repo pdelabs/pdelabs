@@ -1,9 +1,8 @@
 "use client";
-import { Body, LargeBody, SmallBody, Strong, Subtitle, Title } from "@/components/Typography/Typography";
+import { Body, LargeBody, SmallBody, Subtitle, Title } from "@/components/Typography/Typography";
 import Container from "../SectionContainer";
 import SectionTitle from "@/components/SectionTitle";
 import ScheduleCallButton from "@/components/ScheduleCallButton/ScheduleCallButton";
-import BlobSvg from "./blob.svg";
 import c from "classnames";
 import styles from "./AI.module.css";
 import { Bot, Braces, Check, LucideProps, Radar, ScanSearch, ShieldCheck, Wrench, X } from "lucide-react";
@@ -23,10 +22,6 @@ const CAPABILITY_META: { key: string; Icon: React.FC<LucideProps> }[] = [
     { key: "infrastructure", Icon: Braces },
 ];
 
-const ANATOMY_KEYS = ["context", "tools", "loop", "guardrails", "evals"];
-const HERMES_PILLS = ["RAG", "agentic loops", "autonomous agents", "tool use", "evals", "tracing"];
-const HERMES_FEATURE_KEYS = ["loopEngine", "toolRegistry", "memory", "retrieval", "tracing", "evalHarness"];
-const ENGAGEMENT_KEYS = ["audit", "prototype", "hardening"];
 
 const AI = () => {
     const { t } = useI18n();
@@ -91,68 +86,6 @@ const AI = () => {
             </section>
 
             <section className={styles.block}>
-                <Container>
-                    <SectionTitle>{t("ai.anatomy.title")}</SectionTitle>
-                    <LargeBody>{t("ai.anatomy.lead")}</LargeBody>
-                </Container>
-                <ol className={styles.anatomy}>
-                    {ANATOMY_KEYS.map((key, i) => (
-                        <li
-                            key={key}
-                            className={c("rounded-lg bg-white", styles.anatomyStep, i > 0 && i < 4 ? styles.anatomyStepLooping : null)}
-                        >
-                            <span className={styles.anatomyNumber}>{String(i + 1).padStart(2, "0")}</span>
-                            <Subtitle className={styles.anatomyTitle}>{t(`ai.anatomySteps.${key}.title`)}</Subtitle>
-                            <Body className={styles.anatomyDescription}>{t(`ai.anatomySteps.${key}.description`)}</Body>
-                        </li>
-                    ))}
-                </ol>
-            </section>
-
-            <section className={c(styles.block, styles.hermesSection)}>
-                <BlobSvg className={styles.blob} style={{ color: '#F5D372' }} />
-                <Container>
-                    <SectionTitle>{t("ai.hermesTitle")}</SectionTitle>
-                    <div className={c("rounded-lg bg-white", styles.hermesCard)}>
-                        <div className={styles.hermesHead}>
-                            <Title className={styles.hermesName}>{t("ai.hermes.heading")}</Title>
-                            <LargeBody className={styles.hermesTagline}>{t("ai.hermes.tagline")}</LargeBody>
-                            <div className={styles.pills}>
-                                {HERMES_PILLS.map((p) => (
-                                    <SmallBody key={p} className={styles.pill}>{p}</SmallBody>
-                                ))}
-                            </div>
-                        </div>
-                        <div className={styles.hermesBody}>
-                            <Body className={styles.hermesDescription}><Rich text={t("ai.hermes.description")} /></Body>
-                            <Body className={styles.hermesDescription}><Rich text={t("ai.hermes.outcome")} /></Body>
-                        </div>
-                        <div className={styles.hermesFeatures}>
-                            {HERMES_FEATURE_KEYS.map((key) => (
-                                <div key={key} className={styles.hermesFeature}>
-                                    <Body><Strong>{t(`ai.hermes.features.${key}.title`)}</Strong></Body>
-                                    <SmallBody className={styles.hermesFeatureDescription}>{t(`ai.hermes.features.${key}.description`)}</SmallBody>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </Container>
-            </section>
-
-            <section className={styles.block}>
-                <Container>
-                    <SectionTitle>{t("ai.engagement.title")}</SectionTitle>
-                    <LargeBody>{t("ai.engagement.lead")}</LargeBody>
-                </Container>
-                <div className={styles.cards}>
-                    {ENGAGEMENT_KEYS.map((key) => (
-                        <div key={key} className={c("rounded-lg bg-white", styles.card, styles.engagementCard)}>
-                            <SmallBody className={styles.pill}>{t(`ai.engagementSteps.${key}.duration`)}</SmallBody>
-                            <Subtitle className={styles.cardTitle}>{t(`ai.engagementSteps.${key}.title`)}</Subtitle>
-                            <Body className={styles.cardDescription}>{t(`ai.engagementSteps.${key}.description`)}</Body>
-                        </div>
-                    ))}
-                </div>
                 <div className={styles.cta}>
                     <Title className={styles.ctaText}>{t("ai.cta.title")}</Title>
                     <ScheduleCallButton>{t("ai.cta.button")}</ScheduleCallButton>

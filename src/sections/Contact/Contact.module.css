@@ -75,7 +75,7 @@
     align-items: flex-start;
     width: 100%;
     max-width: 420px;
-    min-width: 320px;
+    min-width: 0;
 }
 
 .input {
@@ -90,6 +90,14 @@
 
     .section {
         flex-direction: column;
+        padding: 0 2rem 2rem;
+    }
+
+    .schedule h1,
+    .schedule h2 {
+        font-size: clamp(2.25rem, 9vw, 4rem);
+        line-height: 1;
+        text-align: center;
     }
 
     .separator {

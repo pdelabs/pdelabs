@@ -13,14 +13,14 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    // The homepage is the *company* page; /ai owns the AI-agent keywords.
-    // Both pages chasing "AI agent development" means Google picks one and
-    // buries the other — and it would pick the homepage, burying the deep page.
-    default: 'pdelabs — Software Product Studio in Punta del Este, Uruguay',
+    // The homepage is the *company* page; /ai and /security own their service
+    // keywords. If two pages chase the same terms, Google picks one and buries
+    // the other.
+    default: 'pdelabs — AI Development & Security Audits, Uruguay',
     template: '%s | pdelabs',
   },
-  description: 'pdelabs (Punta del Este Labs) is a software product studio in Punta del Este, Uruguay. We design and build web apps, mobile apps, APIs, data platforms and AI products for startups and businesses worldwide — discovery through deployment, with one team.',
-  keywords: ["software development company Uruguay", "software product studio", "custom software development", "webapp development", "mobile app development", "software integration", "API development", "data engineering", "nearshore development Latin America", "Punta del Este software company"],
+  description: 'pdelabs (Punta del Este Labs) builds AI agents that work inside your systems, and audits the security of AI, applications and cloud. Based in Punta del Este, Uruguay.',
+  keywords: ["AI and cybersecurity company Uruguay", "AI agents", "security audit", "AI security audit", "penetration testing", "nearshore AI Latin America", "Punta del Este Labs"],
   applicationName: 'pdelabs',
   authors: [{ name: 'Punta del Este Labs', url: SITE_URL }],
   creator: 'Punta del Este Labs',
@@ -32,15 +32,15 @@ export const metadata: Metadata = {
     type: 'website',
     url: SITE_URL,
     siteName: 'pdelabs — Punta del Este Labs',
-    title: 'pdelabs — Software Product Studio in Punta del Este, Uruguay',
-    description: 'We design and build web apps, mobile apps, APIs, data platforms and AI products for startups and businesses worldwide. Punta del Este, Uruguay.',
+    title: 'pdelabs — AI Development & Security Audits, Uruguay',
+    description: 'We build AI agents. Then we try to break them. AI development and security audits from Punta del Este, Uruguay.',
     locale: 'en_US',
     images: [{ url: '/assets/logo-full.svg', alt: 'pdelabs — Punta del Este Labs' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'pdelabs — Software Product Studio in Punta del Este, Uruguay',
-    description: 'We design and build web apps, mobile apps, APIs, data platforms and AI products for startups and businesses worldwide. Punta del Este, Uruguay.',
+    title: 'pdelabs — AI Development & Security Audits, Uruguay',
+    description: 'We build AI agents. Then we try to break them. AI development and security audits from Punta del Este, Uruguay.',
     images: ['/assets/logo-full.svg'],
   },
   robots: {

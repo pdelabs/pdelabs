@@ -1,5 +1,5 @@
+import Water from "@/components/Water/Water";
 import type { Metadata } from "next";
-import { FC, PropsWithChildren } from "react";
 import Link from "next/link";
 import Header from "@/components/Header/Header";
 import SunsetContainer from "@/components/SunsetContainer/SunsetLinearGradient";
@@ -63,7 +63,7 @@ const OrderStateMachinePost = () => {
                 </SunsetContainer>
             </section>
 
-            <WaterSection>
+            <Water>
                 <article className={styles.article}>
                     <SmallBody className={styles.byline}>
                         By Punta del Este Labs&nbsp;·&nbsp;{post.readingTime}
@@ -242,7 +242,7 @@ const OrderStateMachinePost = () => {
                         Read the full project write-up in the <Link href="/work/demoda">demoda case study</Link>.
                     </SmallBody>
                 </article>
-            </WaterSection>
+            </Water>
 
             <script
                 type="application/ld+json"
@@ -262,7 +262,3 @@ const OrderStateMachinePost = () => {
 };
 
 export default OrderStateMachinePost;
-
-const WaterSection: FC<PropsWithChildren> = ({ children }) => (
-    <div className="flex flex-col items-center relative bg-[#547B96] pb-24">{children}</div>
-);

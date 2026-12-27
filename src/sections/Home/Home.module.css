@@ -1,26 +1,67 @@
-.bigtitle {
-    padding-top: 2rem;
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     color: white;
     text-align: center;
-    padding: 2rem 8rem 0 8rem;
+}
+
+.bigtitle {
+    line-height: 1;
+    text-wrap: balance;
 }
 
 .subtitle {
     display: block;
-    max-width: 60ch;
-    padding: 0 2rem;
-    text-align: center;
-    color: rgba(255, 255, 255, 0.85);
+    max-width: 56ch;
+    text-wrap: pretty;
+}
+
+/* The two services, side by side. */
+.entries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    width: min(640px, 100%);
+    margin-top: 1.5rem;
+}
+
+.entry {
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--primary-foreground-hex);
+    color: white;
+    text-align: left;
+    transition: background-color 0.3s ease;
+}
+
+.entry > span {
+    display: block;
+    margin-bottom: 0;
+}
+
+.entry:hover {
+    background: #1B3341;
+}
+
+.entry:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
 }
 
 @media (max-width: 1250px) {
     .bigtitle {
-        padding: 1rem 0 0 0;
-        font-size: 2.5rem;
+        font-size: clamp(2.1rem, 8vw, 3.25rem);
     }
 
     .subtitle {
-        padding: 0 1rem;
-        font-size: 1rem;
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .entries {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.6rem;
     }
 }

@@ -1,5 +1,5 @@
 "use client";
-import { FC, forwardRef, memo, useLayoutEffect, useRef, useState } from "react";
+import { FC, forwardRef, useLayoutEffect, useRef, useState } from "react";
 import styles from "./SunsetLinearGradient.module.css";
 import PDELabsSun from "../PDELabsSun/PDELabsSun";
 import Waves from "./Waves/Waves";
@@ -17,7 +17,7 @@ const SunsetContainer: FC<any> = ({ children }) => {
         const container = containerRef.current!
         const containerClientRect = container.getBoundingClientRect();
         const containerWidth = containerClientRect.width;
-        const sunSize = Math.min(containerWidth * 0.5, 250);
+        const sunSize = Math.min(containerWidth * 0.5, window.innerHeight * 0.28, 250);
         setSunSize(sunSize);
     }, []);
 
@@ -62,7 +62,7 @@ const SunsetContainer: FC<any> = ({ children }) => {
         <>
             <div ref={containerRef} style={{ maxWidth: "100vw", minHeight: "100vh", zIndex: 10, margin: 0, padding: 0 }} className={styles.container}>
                 <PositionedSun ref={positionedSunRef} size={sunSize} />
-                <div className="relative" style={{ top: sunOffset + sunSize, padding: '1rem 2rem' }}>
+                <div className="relative" style={{ padding: `calc(${sunOffset + sunSize}px + 1rem) 2rem 5rem` }}>
                     {children}
                 </div>
             </div >
@@ -77,7 +77,7 @@ export default SunsetContainer;
 
 const PositionedSun = forwardRef<HTMLDivElement, any>(({ size }, ref) => {
     return (
-        <div className={`w-full flex justify-center`} ref={ref}>
+        <div className={`w-full flex justify-center`} ref={ref} style={{ position: 'fixed', top: sunOffset }}>
             <PDELabsSun width={size} height={size} />
         </div>
     )
@@ -102,7 +102,7 @@ const WavesDivision: FC<WaveDivisionsProps> = ({ sunSize }) => {
                         className={c('absolute right-4 bottom-16', styles.whaleTale)}
                         width={230}
                         height={450}
-                        alt={"whale-tale"}
+                        alt=""
                     />
                     <Waves phased />
                 </div>

@@ -1,0 +1,9 @@
+.water {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 6rem;
+    color: white;
+    background: linear-gradient(to bottom, #487C99, #547B96 20rem);
+}

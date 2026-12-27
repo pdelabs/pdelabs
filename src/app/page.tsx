@@ -1,41 +1,36 @@
 import { Toaster } from "@/components/ui/toaster";
 import Header from "@/components/Header/Header";
-import Services from "@/sections/Services/Services";
 import HomeSection from "@/sections/Home/Home";
-import { FC, PropsWithChildren } from "react";
-import Portfolio from "@/sections/Portfolio/Portfolio";
+import Build from "@/sections/Build/Build";
+import AgentSim from "@/sections/AgentSim/AgentSim";
+import Security from "@/sections/Security/Security";
+import Process from "@/sections/Process/Process";
+import Proof from "@/sections/Proof/Proof";
 import Contact from "@/sections/Contact/Contact";
-import DevelopmentProcess from "@/sections/DevelopmentProcess/DevelopmentProcess";
+import Water from "@/components/Water/Water";
 import Waves from "@/components/SunsetContainer/Waves/Waves";
 import Box from "@/components/Box/Box";
 
+/** One evening in Punta: sunset (AI), night at the lighthouse (security), back to the beach. */
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col justify-between">
+    <main className="flex min-h-screen flex-col">
       <Toaster />
       <Header />
       <HomeSection />
-      <WaterSection>
-        <Services />
-        <Portfolio />
-        {/* <Body style={{ color: 'white' }} className="m-auto left-0 right-0 text-center inline-flex mt-24">
-          Some of the technologies we <HeartIcon className={"mx-1"} style={{ color: "#fc0e0e" }} fill="#fc0e0e" /> working with,
-        </Body>
-        <TechnologiesScrollList /> */}
-        <DevelopmentProcess />
+      <Water>
+        <Build />
+        <AgentSim />
+      </Water>
+      <Security />
+      <Water>
+        <Process />
+        <Proof />
         <Waves />
         <Box pt="5rem">
           <Contact />
         </Box>
-      </WaterSection>
+      </Water>
     </main>
   );
 }
-
-const WaterSection: FC<PropsWithChildren> = ({ children }) => {
-  return (
-    <div className={"flex flex-col items-center relative bg-[#547B96] pb-24"}>
-      {children}
-    </div>
-  );
-};

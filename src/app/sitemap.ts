@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/seo'
+import { LOCALES } from '@/i18n/config'
+import { SECURITY_PATHS } from '@/i18n/routes'
 import { CASE_STUDIES } from '@/sections/CaseStudy/constants'
 import { BLOG_POSTS } from '@/sections/Blog/posts'
 
@@ -19,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: 'monthly',
             priority: 0.9,
         },
+        ...LOCALES.map((locale) => ({
+            url: `${SITE_URL}${SECURITY_PATHS[locale]}`,
+            lastModified,
+            changeFrequency: 'monthly' as const,
+            priority: 0.9,
+        })),
         {
             url: `${SITE_URL}/work`,
             lastModified,

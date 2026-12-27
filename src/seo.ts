@@ -24,7 +24,7 @@ export const organizationJsonLd = {
   logo: `${SITE_URL}/assets/logo-full.svg`,
   image: `${SITE_URL}/assets/logo-full.svg`,
   description:
-    'AI engineering and software development studio based in Punta del Este, Uruguay. We build AI agents that make it to production — RAG systems, agentic loops and autonomous agents — plus the web, mobile, API and data engineering work that holds them up.',
+    'AI and cybersecurity studio based in Punta del Este, Uruguay. We build AI agents that work inside your systems and audit the security of AI, applications and cloud.',
   email: CONTACT_EMAIL,
   telephone: CONTACT_PHONE,
   address: {
@@ -43,7 +43,7 @@ export const organizationJsonLd = {
     { '@type': 'Country', name: 'United States' },
     { '@type': 'Country', name: 'Spain' },
   ],
-  knowsLanguage: ['en', 'es'],
+  knowsLanguage: ['en', 'es', 'pt'],
   sameAs: [
     'https://www.linkedin.com/company/pdelabs',
     'https://www.instagram.com/puntadelestelabs/',
@@ -51,20 +51,16 @@ export const organizationJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Software development services',
+    name: 'AI and cybersecurity services',
     itemListElement: [
-      // Keep this list in sync with the cards rendered by the Services and AI
-      // sections — Google cross-checks structured data against visible copy.
+      // Keep this list in sync with the cards rendered on /ai and /security — Google cross-checks structured data against visible copy.
       'AI Agent Development',
       'Autonomous Agent Development',
       'RAG System Engineering',
-      'LLM Application Development',
       'LLM Evaluation and Observability',
-      'Custom Software Development',
-      'Mobile App Development',
-      'Software Integration and API Development',
-      'Data Engineering Solutions',
-      'Machine Learning and Data Science',
+      'AI System Security Audit',
+      'Web, API and Cloud Security Audit',
+      'Code and Architecture Security Audit',
     ].map((name) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name },
@@ -95,6 +91,36 @@ export function caseStudyJsonLd(data: {
         author: { '@id': `${SITE_URL}/#organization` },
         publisher: { '@id': `${SITE_URL}/#organization` },
         inLanguage: 'en',
+    };
+}
+
+/** The security audit page, one per language. Built from the same copy the page shows. */
+export function auditServiceJsonLd(a: {
+    path: string;
+    locale: string;
+    name: string;
+    description: string;
+    services: { name: string; description: string }[];
+}) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        '@id': `${SITE_URL}${a.path}#service`,
+        name: a.name,
+        description: a.description,
+        url: `${SITE_URL}${a.path}`,
+        provider: { '@id': `${SITE_URL}/#organization` },
+        areaServed: organizationJsonLd.areaServed,
+        availableChannel: { '@type': 'ServiceChannel', serviceUrl: `${SITE_URL}${a.path}`, availableLanguage: ['en', 'es', 'pt'] },
+        hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: a.name,
+            inLanguage: a.locale,
+            itemListElement: a.services.map((s) => ({
+                '@type': 'Offer',
+                itemOffered: { '@type': 'Service', name: s.name, description: s.description },
+            })),
+        },
     };
 }
 

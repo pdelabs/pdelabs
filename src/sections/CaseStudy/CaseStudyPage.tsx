@@ -1,5 +1,5 @@
+import Water from "@/components/Water/Water";
 import type { Metadata } from "next";
-import { FC, PropsWithChildren } from "react";
 import Header from "@/components/Header/Header";
 import Waves from "@/components/SunsetContainer/Waves/Waves";
 import { Toaster } from "@/components/ui/toaster";
@@ -42,13 +42,13 @@ const CaseStudyPage = ({ data }: { data: CaseStudyData }) => {
             <Toaster />
             <Header />
             <CaseStudyHero slug={data.slug} name={data.name} />
-            <WaterSection>
+            <Water>
                 <CaseStudy data={data} />
                 <Waves />
                 <Box pt="5rem">
                     <Contact />
                 </Box>
-            </WaterSection>
+            </Water>
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudyJsonLd(data)) }}
@@ -58,7 +58,3 @@ const CaseStudyPage = ({ data }: { data: CaseStudyData }) => {
 };
 
 export default CaseStudyPage;
-
-const WaterSection: FC<PropsWithChildren> = ({ children }) => (
-    <div className={"flex flex-col items-center relative bg-[#547B96] pb-24"}>{children}</div>
-);

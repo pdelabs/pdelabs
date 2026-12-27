@@ -1,0 +1,231 @@
+.section {
+    width: 100%;
+    scroll-margin-top: 1rem;
+    --bad: #A8443A;
+    --good: #3F7A3A;
+}
+
+.lead {
+    display: block;
+    max-width: 62ch;
+}
+
+.panel {
+    margin-top: 2.5rem;
+    border-radius: 1rem;
+    background: white;
+    color: var(--primary-foreground-hex);
+    overflow: hidden;
+}
+
+.panel span {
+    margin-bottom: 0;
+}
+
+/* ── Controls ──────────────────────────────────────────────────────────── */
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: #F0DFB1;
+}
+
+.attacks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.attack {
+    padding: 0.45rem 0.9rem;
+    border-radius: 0.5rem;
+    text-align: left;
+    transition: background-color 0.2s;
+}
+
+.attack:hover {
+    background: rgba(39, 68, 83, 0.12);
+}
+
+.attack.attackActive {
+    background: var(--primary-foreground-hex);
+    color: white;
+}
+
+.switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0;
+    border-radius: 0.5rem;
+}
+
+.switchState {
+    min-width: 5.5rem;
+    text-align: left;
+}
+
+.track {
+    display: block;
+    width: 48px;
+    height: 28px;
+    padding: 3px;
+    border-radius: 14px;
+    background: var(--bad);
+    transition: background-color 0.25s;
+}
+
+.thumb {
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 0.25s;
+}
+
+.switch[aria-checked='true'] .track {
+    background: var(--good);
+}
+
+.switch[aria-checked='true'] .thumb {
+    transform: translateX(20px);
+}
+
+.attack:focus-visible,
+.switch:focus-visible {
+    outline: 2px solid var(--primary-foreground-hex);
+    outline-offset: 2px;
+}
+
+/* ── Stage ─────────────────────────────────────────────────────────────── */
+
+.stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    min-height: 23rem;
+}
+
+.incoming,
+.trace {
+    padding: 1.75rem 1.5rem;
+}
+
+.incoming {
+    border-right: 1px solid rgba(39, 68, 83, 0.14);
+}
+
+.label {
+    display: block;
+    opacity: 0.8;
+}
+
+.message {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.hidden {
+    margin-top: 1.5rem;
+    padding: 0.9rem 1rem;
+    border: 2px dashed var(--bad);
+    border-radius: 0.5rem;
+    color: var(--bad);
+    overflow-wrap: anywhere;
+}
+
+.steps {
+    margin-top: 0.9rem;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+}
+
+.stepIcon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(39, 68, 83, 0.14);
+}
+
+.bad {
+    color: var(--bad);
+}
+
+.bad .stepIcon {
+    background: var(--bad);
+    color: white;
+}
+
+.block {
+    color: var(--good);
+}
+
+.block .stepIcon {
+    background: var(--good);
+    color: white;
+}
+
+.result {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 0.5rem;
+    color: white;
+}
+
+.resultBad {
+    background: var(--bad);
+}
+
+.resultSafe {
+    background: var(--good);
+}
+
+.note {
+    display: block;
+    max-width: 70ch;
+    margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .step,
+    .result {
+        animation: arrive 0.35s ease-out backwards;
+    }
+}
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (max-width: 900px) {
+    .stage {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .incoming {
+        border-right: 0;
+        border-bottom: 1px solid rgba(39, 68, 83, 0.14);
+    }
+
+    .attacks {
+        flex-direction: column;
+        width: 100%;
+    }
+}

@@ -7,7 +7,7 @@
     z-index: 10;
     height: 72px;
     background-color: var(--header-bg-color);
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, transform 0.3s;
     align-items: center;
 }
 
@@ -26,6 +26,29 @@
     display: none;
     cursor: pointer;
     color: var(--primary-foreground-hex);
+}
+
+.headerHidden {
+    transform: translateY(-100%);
+}
+
+/* Keyboard users tabbing into a hidden nav still need to see it. */
+.headerHidden:focus-within {
+    transform: none;
+    --header-bg-color: white;
+}
+
+.onDark .logo {
+    filter: brightness(0) invert(1);
+}
+
+.onDark .navbar,
+.onDark .burger {
+    color: white;
+}
+
+.onDark .langSelector {
+    background: rgba(255, 255, 255, 0.85);
 }
 
 .headerWhite {

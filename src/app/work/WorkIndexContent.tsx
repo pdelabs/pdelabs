@@ -1,7 +1,7 @@
 "use client";
+import Water from "@/components/Water/Water";
 import Link from "next/link";
 import Image from "next/image";
-import { FC, PropsWithChildren } from "react";
 import Header from "@/components/Header/Header";
 import SunsetContainer from "@/components/SunsetContainer/SunsetLinearGradient";
 import Waves from "@/components/SunsetContainer/Waves/Waves";
@@ -28,7 +28,7 @@ export default function WorkIndexContent() {
                     </div>
                 </SunsetContainer>
             </section>
-            <WaterSection>
+            <Water>
                 <div className={styles.body}>
                     <Container>
                         <div className={styles.grid}>
@@ -68,11 +68,7 @@ export default function WorkIndexContent() {
                 <Box pt="5rem">
                     <Contact />
                 </Box>
-            </WaterSection>
+            </Water>
         </main>
     );
 }
-
-const WaterSection: FC<PropsWithChildren> = ({ children }) => (
-    <div className={"flex flex-col items-center relative bg-[#547B96] pb-24"}>{children}</div>
-);

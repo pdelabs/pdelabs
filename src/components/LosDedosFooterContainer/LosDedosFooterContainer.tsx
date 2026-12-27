@@ -10,10 +10,11 @@ import c from "classnames";
 import useOpenCalendly from "@/hooks/useOpenCalendly";
 import { CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_NUMBER } from "@/seo";
 import { useI18n } from "@/i18n/I18nProvider";
+import { SECURITY_PATHS } from "@/i18n/routes";
 
 const LosDedosFooterContainer = () => {
   const openCalendly = useOpenCalendly();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <footer className={styles.container} style={{ color: "#7c735c" }}>
       <div className={styles.losDedosContainer}>
@@ -21,7 +22,7 @@ const LosDedosFooterContainer = () => {
           src={"/assets/los-dedos.svg"}
           className={styles.losDedos}
           fill
-          alt={"los-dedos"}
+          alt=""
         />
       </div>
 
@@ -38,16 +39,9 @@ const LosDedosFooterContainer = () => {
           <div className={styles.section}>
             <Body className={styles.sectionTitle}>{t("footer.colBrand")}</Body>
             <SectionLink href={"/#home"}>{t("footer.links.home")}</SectionLink>
-            <SectionLink href={"/#services"}>{t("footer.links.services")}</SectionLink>
             <SectionLink href={"/ai"}>{t("footer.links.ai")}</SectionLink>
+            <SectionLink href={SECURITY_PATHS[locale]}>{t("footer.links.security")}</SectionLink>
             <SectionLink href={"/work"}>{t("footer.links.work")}</SectionLink>
-            <SectionLink href={"/work/demoda"}>{t("footer.links.demodaCase")}</SectionLink>
-            <SectionLink href={"/work/vamos-juntos"}>
-              {t("footer.links.vamosCase")}
-            </SectionLink>
-            <SectionLink href={"/#dev-process"}>
-              {t("footer.links.process")}
-            </SectionLink>
             <SectionLink href={"/blog"}>{t("footer.links.blog")}</SectionLink>
             <SectionLink href={"/contact"}>{t("footer.links.contact")}</SectionLink>
           </div>
@@ -60,16 +54,16 @@ const LosDedosFooterContainer = () => {
               <SmallBody>Instagram</SmallBody>
             </Link>
             <Link target="_blank" href={`https://wa.me/${WHATSAPP_NUMBER}`}>
-              <SmallBody>Whats app</SmallBody>
+              <SmallBody>WhatsApp</SmallBody>
             </Link>
             <Link
               target="_blank"
               href="https://www.linkedin.com/company/pdelabs"
             >
-              <SmallBody>Linkedin</SmallBody>
+              <SmallBody>LinkedIn</SmallBody>
             </Link>
             <Link target="_blank" href="https://github.com/pdelabs/">
-              <SmallBody>Github</SmallBody>
+              <SmallBody>GitHub</SmallBody>
             </Link>
           </div>
           <div className={c(styles.section, styles.info)}>

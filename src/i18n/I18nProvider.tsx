@@ -1,7 +1,9 @@
 "use client";
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { DEFAULT_LOCALE, Locale, LOCALE_COOKIE, isLocale } from "./config";
 import { MESSAGES } from "./messages";
+import { localeFromPath } from "./routes";
 import { Strong } from "@/components/Typography/Typography";
 
 function resolve(locale: Locale, path: string): any {
@@ -28,12 +30,26 @@ export function I18nProvider({
     initialLocale?: Locale;
     children: React.ReactNode;
 }) {
-    const [locale, setLocaleState] = useState<Locale>(initialLocale);
+    const [preferred, setLocaleState] = useState<Locale>(initialLocale);
+    // /es/… and /pt/… URLs are pinned to their language, on the server too, so
+    // Google gets them already translated.
+    const pathLocale = localeFromPath(usePathname());
+    const locale = pathLocale ?? preferred;
+    const resolved = useRef(false);
 
     // Pages are statically generated as `en`; pick up a returning visitor's
     // saved choice on the client. One re-render, no flash of the wrong content
     // for first-time (English) visitors.
     useEffect(() => {
+        if (pathLocale) {
+            // Keep reading in this language after leaving the page.
+            resolved.current = true;
+            setLocaleState(pathLocale);
+            document.documentElement.lang = pathLocale;
+            return;
+        }
+        if (resolved.current) return;
+        resolved.current = true;
         const match = document.cookie.match(new RegExp(`(?:^|; )${LOCALE_COOKIE}=([^;]+)`));
         const saved = match?.[1];
         // A saved manual choice always wins.
@@ -53,7 +69,7 @@ export function I18nProvider({
             document.documentElement.lang = detected;
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [pathLocale]);
 
     const setLocale = useCallback((next: Locale) => {
         setLocaleState(next);

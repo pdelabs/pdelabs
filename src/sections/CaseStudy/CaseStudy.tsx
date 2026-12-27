@@ -1,8 +1,8 @@
 "use client";
 import { Body, LargeBody, SmallBody, Strong, Subtitle, Title } from "@/components/Typography/Typography";
 import Container from "../SectionContainer";
-import Phone from "../Portfolio/Phone";
-import QuotesSvg from "../Portfolio/quotes.svg";
+import Phone from "./Phone";
+import QuotesSvg from "./quotes.svg";
 import ScheduleCallButton from "@/components/ScheduleCallButton/ScheduleCallButton";
 import styles from "./CaseStudy.module.css";
 import { CaseStudyData } from "./constants";

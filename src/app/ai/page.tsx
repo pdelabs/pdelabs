@@ -1,5 +1,5 @@
+import Water from "@/components/Water/Water";
 import type { Metadata } from "next";
-import { FC, PropsWithChildren } from "react";
 import Header from "@/components/Header/Header";
 import Waves from "@/components/SunsetContainer/Waves/Waves";
 import { Toaster } from "@/components/ui/toaster";
@@ -38,19 +38,13 @@ export default function AIPage() {
             <Toaster />
             <Header />
             <AIHero />
-            <WaterSection>
+            <Water>
                 <AI />
                 <Waves />
                 <Box pt="5rem">
                     <Contact />
                 </Box>
-            </WaterSection>
+            </Water>
         </main>
     );
 }
-
-const WaterSection: FC<PropsWithChildren> = ({ children }) => (
-    <div className={"flex flex-col items-center relative bg-[#547B96] pb-24"}>
-        {children}
-    </div>
-);

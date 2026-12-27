@@ -1,0 +1,40 @@
+.column {
+    max-width: 600px;
+}
+
+.lead {
+    display: block;
+}
+
+.list {
+    margin: 2.5rem 0 2rem;
+}
+
+.item {
+    padding: 1.1rem 0;
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.6s;
+}
+
+.itemTitle {
+    margin-bottom: 0.25rem;
+    line-height: 1.25;
+    transition: color 0.6s;
+}
+
+.lit {
+    color: white;
+}
+
+.lit .itemTitle {
+    color: #F5D372;
+}
+
+.more {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.more:hover {
+    color: #F0DFB1;
+}
